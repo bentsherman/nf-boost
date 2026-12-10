@@ -53,7 +53,23 @@ boost {
 
 ## Examples
 
-Check out the `examples` directory for example pipelines that demonstrate how to use the features in this plugin.
+Write a value to JSON and read it back:
+
+```nextflow
+include { fromJson ; toJson } from 'plugin/nf-boost'
+
+workflow {
+    value = [
+        [id: '1', files: []],
+        [id: '2', files: []],
+    ]
+    json = toJson(value, true)
+    println json
+    println fromJson(json)
+}
+```
+
+Check out the `examples` directory for more example pipelines that demonstrate how to use the features in this plugin.
 
 ## Reference
 
